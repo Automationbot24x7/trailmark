@@ -96,9 +96,9 @@ function renderLedger() {
   $('#exc-n').textContent = n('exception');
   $('#asof').textContent = nice(S.Q.as_of);
   $('#tally').innerHTML = `
-    <div class="t-exc"><b>${n('exception')}</b><span>exceptions</span></div>
-    <div class="t-ok"><b>${n('reconciled')}</b><span>reconciled</span></div>
-    <div><b>${n('matched')}</b><span>matched</span></div>`;
+    <div class="t-exc" title="A link in the trail is missing or wrong: money or tax credit is at risk"><b>${n('exception')}</b><span>exceptions</span></div>
+    <div class="t-ok" title="Ordered, received, billed, paid, cleared by the bank and reported in our GSTR-2B"><b>${n('reconciled')}</b><span>reconciled</span></div>
+    <div title="Ordered, received and billed agree; not yet due, so no payment is expected"><b>${n('matched')}</b><span>matched</span></div>`;
   const groups = [['exception', 'Exceptions'], ['matched', 'Matched, not yet due'], ['overdue', 'Overdue'], ['reconciled', 'Reconciled']];
   let html = '';
   for (const [st, name] of groups) {
@@ -346,7 +346,7 @@ function placeCut(svg) {
 }
 function cutLink(grn, po) {
   const inv = S.sel, svg = $('svg.trail');
-  const before = { n: Object.values(S.states).filter((x) => x === 'exception').length, risk: S.findings.reduce((a, f) => a + Number(f.amount || 0), 0) };
+  const before = { n: Object.values(S.states).filter((x) => x === 'exception').length, risk: S.findings.reduce((a, f) => a + Number(f.amount || 0), 0), flagged: new Set(S.findings.map((f) => f.invoice)) };
   WALK++;
   const e = svg && [...svg.querySelectorAll('.edge')].find((x) => (x.dataset.a === grn && x.dataset.b === po) || (x.dataset.a === po && x.dataset.b === grn));
   if (e && !reduced()) { e.classList.add('snap'); svg.querySelector(`.flow[data-k="${e.dataset.k}"]`)?.remove(); svg.querySelector('.cutbtn')?.classList.add('cutting'); }
@@ -356,7 +356,10 @@ function cutLink(grn, po) {
     scan();
     const ms = performance.now() - t0;
     S.linked.delete(grn);
-    S.cuts.push({ grn, po, inv, ms, before });
+    const flagged = new Set(S.findings.map((f) => f.invoice));
+    const caught = S.findings.some((f) => f.invoice === inv && f.check === 'missing-receipt' && f.suggestion?.grn === grn);
+    const falseAlarms = [...flagged].filter((id) => id !== inv && !before.flagged.has(id)).length;
+    S.cuts.push({ grn, po, inv, ms, before, caught, falseAlarms });
     renderLedger();
     renderStage(true);
     document.querySelector(`.row[data-inv="${inv}"]`)?.animate([{ background: 'var(--red-bg)' }, { background: 'transparent' }], { duration: 1400, easing: 'ease-out' });
@@ -370,7 +373,8 @@ function cutNote() {
   return `<div class="cut-note"><span class="cn-ico"><svg viewBox="-9 -9 18 18" aria-hidden="true">${SCISSORS}</svg></span>
     <p><b>You cut ${c.grn} → ${c.po}</b> with a real <code>DELETE</code> in the graph in this tab. The six checks re-ran in ${fmtMs(c.ms)}
     ${caught ? `and caught it: <b>${n}</b> exceptions (was ${c.before.n}), <b>${inr(risk)}</b> at risk (+${inr(risk - c.before.risk)}).` : `: ${n} exceptions, ${inr(risk)} at risk.`}
-    ${S.sel !== c.inv ? `<a href="#${c.inv}">See ${c.inv}</a>.` : ''}</p>
+    ${S.sel !== c.inv ? `<a href="#${c.inv}">See ${c.inv}</a>.` : ''}
+    ${S.cuts.length > 1 ? `<span class="cn-tally">Your cuts so far: <b>${S.cuts.length}</b> cut, <b>${S.cuts.filter((x) => x.caught).length}</b> caught, <b>${S.cuts.reduce((a, x) => a + x.falseAlarms, 0)}</b> false alarms.</span>` : ''}</p>
     <button class="btn ghostbtn" data-reset="1">Restore sample books</button></div>`;
 }
 function breakTheBooks() {
