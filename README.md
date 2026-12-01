@@ -260,6 +260,10 @@ tests/            end-to-end tests (standard library only)
 - The paper-cut illustration (README hero, link preview, loading screen) was made with an AI image model; prompt in [`docs/brand/art-prompts.md`](docs/brand/art-prompts.md). Screenshots and diagrams are rendered from the app and from code.
 - Everything else was written for this hackathon, with help from an AI coding assistant (described in the Devpost submission).
 
+## For everyday reconciliation
+
+Trailmark is a hackathon project. For day-to-day work, [ReconScribe](https://reconscribe.com) has a [ledger and supplier statement reconciliation tool](https://reconscribe.com/tools/vendor-reconciliation/) that matches by rules first and flags what is left, plus free finance calculators and Excel templates.
+
 ## License
 
 [MIT](LICENSE).
