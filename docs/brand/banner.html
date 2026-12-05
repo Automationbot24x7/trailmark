@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden;background:#f6f4ef;font-family:'Inter Tight',sans-serif}
+#c{position:relative;overflow:hidden}
+#art{position:absolute}
+.label{position:absolute;background:#f7f1e6;border-left:8px solid #c7341f;box-shadow:0 12px 30px rgba(20,14,8,.26)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:26px;color:#141414;letter-spacing:-.02em}
+.brand svg{width:46px;height:30px}
+h1{margin:14px 0 0;font-weight:800;line-height:1.02;letter-spacing:-.035em;color:#141414}
+h1 em{font-style:normal;color:#c7341f}
+p{margin:14px 0 0;font:600 21px/1.4 'Inter Tight',sans-serif;color:#3b3a37}
+.tag{margin-top:14px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#75716a}
+</style></head><body><div id="c"><img id="art" src="scissors-art.png">
+<div class="label" id="label"><div class="brand"><svg viewBox="0 0 40 24"><path d="M3 19 L13 7 L23 13" stroke="#141414" stroke-width="2.4" fill="none"/><path d="M23 13 L35 4" stroke="#c7341f" stroke-width="2.4" stroke-dasharray="3.2 2.6" fill="none"/><circle cx="3" cy="19" r="2.9" fill="#141414"/><circle cx="13" cy="7" r="2.9" fill="#141414"/><circle cx="23" cy="13" r="2.9" fill="#141414"/><circle cx="35" cy="4" r="2.9" fill="#f7f1e6" stroke="#c7341f" stroke-width="1.6"/></svg>Trailmark</div>
+<h1 id="h">Cut any link in the books. <em>Watch the graph catch it.</em></h1><p id="p"></p><div class="tag" id="t">Relate graph · runs in your browser</div></div></div>
+<script>
+const q=new URLSearchParams(location.search),W=+q.get('w'),H=+q.get('h'),m=q.get('mode');
+const c=document.getElementById('c');c.style.width=W+'px';c.style.height=H+'px';
+const a=document.getElementById('art'),L=document.getElementById('label').style,h=document.getElementById('h').style;
+if(m==='banner'){Object.assign(a.style,{width:'1600px',height:'1067px',left:'0',top:'-60px'});Object.assign(L,{left:'60px',top:'52px',width:'610px',padding:'30px 36px 32px 32px'});h.fontSize='62px';
+ document.getElementById('p').textContent='Accounts payable as a Relate graph. Six checks walk every invoice from purchase order to bank line and our GSTR-2B, land on the link that broke, and catch any link you cut.';}
+else{Object.assign(a.style,{width:'1200px',height:'800px',left:'0',top:'-110px'});Object.assign(L,{left:'40px',top:'34px',width:'460px',padding:'22px 28px 24px 26px'});h.fontSize='46px';document.getElementById('p').remove();}
+</script></body></html>
